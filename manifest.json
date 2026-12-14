@@ -1,0 +1,24 @@
+{
+  "name": "KeRuh Pro 7 - HisabTax Pro",
+  "short_name": "KeRuh Pro 7",
+  "description": "Multi-Branch Daily Sales, Bank SMS, Credit, Inventory & Tax Management System",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#008040",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
