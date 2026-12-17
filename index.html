@@ -3,577 +3,557 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>KeRuh Pro 7 (v5.2)</title>
+<title>KeRuh Pro 7 (v5.3 Global)</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f5132">
+<meta name="theme-color" content="#15803d">
 <style>
   * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: #f0f4f2; color: #1e293b; padding-bottom: 82px; }
-  .header { background: linear-gradient(135deg, #0b2e1e, #14532d); color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand h1 { margin: 0; font-size: 18px; font-weight: 800; }
-  .badge { background: #22c55e; color: #052e16; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 20px; }
-  .top-bar { background: #fff; padding: 10px 14px; display: flex; gap: 8px; border-bottom: 1px solid #e2e8f0; }
-  .top-bar select, .top-bar input { flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 600; }
-  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
-  .stat-card { background: #fff; padding: 12px; border-radius: 12px; border-left: 4px solid #15803d; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-  .stat-card.cash { grid-column: span 2; background: #ecfdf5; border-left-color: #059669; }
-  .stat-label { font-size: 12px; color: #64748b; font-weight: 600; }
-  .stat-val { font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 3px; }
-  .section { display: none; padding: 0 12px 16px; }
-  .section.active { display: block; }
-  .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-  .card h3 { margin: 0 0 12px; font-size: 16px; color: #0f5132; display: flex; align-items: center; gap: 6px; }
-  label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin: 8px 0 4px; }
-  input, select, textarea { width: 100%; padding: 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff; }
-  input:focus, select:focus { border-color: #16a34a; outline: none; }
-  .row { display: flex; gap: 8px; align-items: center; }
-  .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 12px; }
-  .btn-primary { background: #15803d; color: #fff; }
-  .btn-secondary { background: #e2e8f0; color: #1e293b; margin-top: 8px; }
-  .btn-voice { background: #0284c7; color: #fff; border: none; border-radius: 10px; padding: 11px 14px; font-size: 16px; cursor: pointer; white-space: nowrap; }
-  .quick-tap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .qt-chip { background: #dcfce7; color: #14532d; border: 1px solid #86efac; padding: 7px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; }
-  .list-item { padding: 10px; border-bottom: 1px solid #f1f5f9; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
-  .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; display: grid; grid-template-columns: repeat(5, 1fr); z-index: 200; padding: 6px 2px; }
-  .nav button { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 10px; font-weight: 700; color: #64748b; padding: 4px 2px; cursor: pointer; gap: 3px; }
-  .nav button.active { color: #15803d; }
-  .nav button span.ico { font-size: 18px; }
-  .overlay { position: fixed; inset: 0; background: rgba(6, 36, 22, 0.97); color: #fff; z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 20px; }
-  .lock-box { background: #13422d; border: 1px solid #2d8a61; border-radius: 20px; padding: 24px; width: 100%; max-width: 380px; text-align: center; }
-  .dev-badge { background: #092418; border: 1px solid #4ade80; color: #4ade80; font-size: 26px; font-weight: 900; padding: 12px; border-radius: 12px; letter-spacing: 3px; margin: 14px 0; }
-  .ocr-preview { background: #fef9c3; border: 1px solid #facc15; padding: 10px; border-radius: 10px; margin-top: 8px; display: none; }
+  body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 85px; }
+  .top-bar { background: #14532d; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+  .logo-svg { width: 32px; height: 32px; background: #fff; border-radius: 8px; padding: 4px; }
+  .badge-status { background: #22c55e; color: #052e16; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 12px; }
+  .container { padding: 12px; max-width: 600px; margin: auto; }
+  .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .card h3 { margin: 0 0 10px; font-size: 16px; color: #14532d; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; }
+  .stat-label { font-size: 11px; color: #64748b; }
+  .stat-val { font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px; color: #334155; }
+  input, select, textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-voice { display: flex; gap: 6px; }
+  .btn { padding: 12px 14px; border: none; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; touch-action: manipulation; }
+  .btn-primary { background: #16a34a; color: #fff; width: 100%; margin-top: 10px; }
+  .btn-voice { background: #0284c7; color: #fff; padding: 0 14px; font-size: 18px; }
+  .btn-outline { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px; padding: 8px 10px; }
+  .quick-taps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .qt-chip { background: #dcfce7; color: #14532d; border: 1px solid #86efac; padding: 6px 10px; border-radius: 16px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 2px solid #e2e8f0; display: grid; grid-template-columns: repeat(5, 1fr); z-index: 60; }
+  .nav-item { padding: 8px 2px; text-align: center; font-size: 11px; font-weight: 700; color: #64748b; border: none; background: none; cursor: pointer; touch-action: manipulation; }
+  .nav-item.active { color: #15803d; background: #f0fdf4; border-top: 3px solid #16a34a; }
+  .nav-icon { font-size: 18px; display: block; margin-bottom: 2px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .lock-overlay { position: fixed; inset: 0; background: #0f172a; color: #fff; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center; }
+  .lock-box { background: #1e293b; border: 2px solid #22c55e; border-radius: 16px; padding: 22px; width: 100%; max-width: 380px; }
+  .dev-badge { background: #0f172a; border: 1px dashed #4ade80; color: #4ade80; font-size: 24px; font-weight: 900; padding: 10px; border-radius: 10px; margin: 12px 0; letter-spacing: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 6px 4px; text-align: left; }
 </style>
 </head>
 <body>
 
-<!-- Activation Lock Screen -->
-<div class="overlay" id="activationScreen">
+<div id="activationScreen" class="lock-overlay" style="display:none;">
   <div class="lock-box">
-    <svg width="56" height="56" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="8" y="8" width="84" height="84" rx="22" fill="#0f5132" stroke="#198754" stroke-width="4"/>
-  <path d="M50 76C50 76 24 58 24 39C24 30.5 30.5 24 38.5 24C43.5 24 47.8 26.6 50 30.5C52.2 26.6 56.5 24 61.5 24C69.5 24 76 30.5 76 39C76 58 50 76 50 76Z" stroke="#a3cfbb" stroke-width="4" fill="none"/>
-  <polyline points="28,48 41,48 47,36 54,56 61,40 73,40" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <polyline points="66,34 73,40 66,46" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-</svg>
-    <h2 style="margin:10px 0 4px;">KeRuh Pro 7 (v5.2)</h2>
-    <p style="font-size:13px; color:#a3cfbb; margin:0;">ይህን ልዩ የስልክ መለያ (Device ID) ለባለቤቱ በመላክ የመክፈቻ ቁልፍ ያስገቡ</p>
+    <div style="font-size:28px;">🛡️ <b>KeRuh Pro 7</b></div>
+    <div style="font-size:13px; color:#94a3b8; margin-top:4px;">v5.3 Global Offline Edition</div>
+    <div style="margin-top:14px; font-size:13px;">የስልክዎ ልዩ መለያ (Device ID)፦</div>
     <div class="dev-badge" id="displayDevId">KR-0000</div>
-    <input type="number" id="actKeyInput" placeholder="ባለ 6-አሃዝ ቁልፍ ያስገቡ" style="text-align:center; font-size:20px; font-weight:bold; letter-spacing:3px;" />
-    <button class="btn btn-primary" style="background:#22c55e; color:#052e16;" onclick="verifyActivation()">🔓 አፑን ክፈት (Activate)</button>
-    <p id="actError" style="color:#fca5a5; font-size:13px; margin-top:10px; display:none;">❌ የተሳሳተ የመክፈቻ ቁልፍ ነው! ትክክለኛውን ቁልፍ ያስገቡ።</p>
+    <p style="font-size:12px; color:#cbd5e1;">ይህንን መለያ ለባለቤቱ በመላክ የመክፈቻ ቁልፍዎን ያስገቡ፦</p>
+    <input type="tel" id="actKeyInput" placeholder="ባለ 6-አሃዝ ቁልፍ ያስገቡ" style="text-align:center; font-size:20px; font-weight:800; margin:10px 0;">
+    <button type="button" class="btn btn-primary" onclick="activateApp()">🔓 አፑን ክፈት (Activate)</button>
+    <div id="actMsg" style="color:#f87171; font-size:13px; margin-top:8px;"></div>
   </div>
 </div>
 
-<!-- Telegram-style App PIN Lock Screen -->
-<div class="overlay" id="appPinScreen" style="display:none;">
+<div id="pinScreen" class="lock-overlay" style="display:none;">
   <div class="lock-box">
-    <svg width="56" height="56" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="8" y="8" width="84" height="84" rx="22" fill="#0f5132" stroke="#198754" stroke-width="4"/>
-  <path d="M50 76C50 76 24 58 24 39C24 30.5 30.5 24 38.5 24C43.5 24 47.8 26.6 50 30.5C52.2 26.6 56.5 24 61.5 24C69.5 24 76 30.5 76 39C76 58 50 76 50 76Z" stroke="#a3cfbb" stroke-width="4" fill="none"/>
-  <polyline points="28,48 41,48 47,36 54,56 61,40 73,40" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <polyline points="66,34 73,40 66,46" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-</svg>
-    <h2 style="margin:10px 0 4px;">KeRuh PIN መቆለፊያ</h2>
-    <p style="font-size:13px; color:#a3cfbb;">ለመግባት ባለ 4-አሃዝ ሚስጥር ቁጥርዎን ያስገቡ</p>
-    <input type="password" id="appPinInput" maxlength="4" placeholder="****" style="text-align:center; font-size:24px; letter-spacing:8px;" />
-    <button class="btn btn-primary" style="background:#22c55e; color:#052e16;" onclick="unlockAppPin()">ግባ (Unlock)</button>
+    <div style="font-size:26px;">🔒 <b>KeRuh PIN Lock</b></div>
+    <p style="font-size:13px; color:#94a3b8;">መተግበሪያውን ለመክፈት PIN ያስገቡ (Default: 0000)</p>
+    <input type="password" id="appPinInput" maxlength="4" placeholder="****" style="text-align:center; font-size:24px; letter-spacing:8px; margin:12px 0;">
+    <button type="button" class="btn btn-primary" onclick="unlockAppPin()">ክፈት (Unlock)</button>
   </div>
-</div>
-
-<div class="header">
-  <div class="brand">
-    <svg width="32" height="32" viewBox="0 0 100 100" fill="none"><rect x="8" y="8" width="84" height="84" rx="22" fill="#15803d"/><polyline points="26,52 40,52 47,36 55,60 63,40 75,40" stroke="#4ade80" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h1>KeRuh Pro 7</h1>
-  </div>
-  <span class="badge" id="planStatusBadge">ACTIVE v5.2</span>
 </div>
 
 <div class="top-bar">
-  <select id="branchSelect" onchange="renderAll()">
-    <option value="Branch 1">ቅርንጫፍ 1 (Branch 1)</option>
-    <option value="Branch 2">ቅርንጫፍ 2 (Branch 2)</option>
-    <option value="Branch 3">ቅርንጫፍ 3 (Branch 3)</option>
-    <option value="Branch 4">ቅርንጫፍ 4 (Branch 4)</option>
-    <option value="Branch 5">ቅርንጫፍ 5 (Branch 5)</option>
-  </select>
-  <input type="date" id="dateFilter" onchange="renderAll()" />
-</div>
-
-<div class="summary-grid">
-  <div class="stat-card cash">
-    <div class="stat-label">💵 እጅ ላይ ያለ ጥሬ ገንዘብ (Cash on Hand)</div>
-    <div class="stat-val" id="sumCash">0.00 ብር</div>
+  <div class="brand">
+    <svg class="logo-svg" viewBox="0 0 40 40"><path d="M20 3 L35 9 V20 C35 29 28 35 20 38 C12 35 5 29 5 20 V9 Z" fill="#16a34a"/><polyline points="11,21 16,21 19,14 23,26 26,19 30,19" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span>KeRuh Pro 7</span>
   </div>
-  <div class="stat-card">
-    <div class="stat-label">📈 ጠቅላላ ሽያጭ</div>
-    <div class="stat-val" id="sumSales">0.00 ብር</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-label">🏦 በባንክ / ቴሌብር</div>
-    <div class="stat-val" id="sumBank">0.00 ብር</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-label">🤝 በዱቤ የተሸጠ</div>
-    <div class="stat-val" id="sumCredit">0.00 ብር</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-label">💸 የዕለት ወጪ</div>
-    <div class="stat-val" id="sumExpense">0.00 ብር</div>
+  <div>
+    <select id="branchSel" onchange="renderAll()" style="padding:4px 6px; font-size:12px; border-radius:6px; width:auto;">
+      <option value="B1">ቅርንጫፍ 1</option>
+      <option value="B2">ቅርንጫፍ 2</option>
+      <option value="B3">ቅርንጫፍ 3</option>
+      <option value="B4">ቅርንጫፍ 4</option>
+      <option value="B5">ቅርንጫፍ 5</option>
+    </select>
+    <span class="badge-status">v5.3 OFFLINE</span>
   </div>
 </div>
 
-<!-- TAB 1: SALES & CREDIT -->
-<div class="section active" id="tab-sales">
-  <div class="card">
-    <h3>🛒 አዲስ ሽያጭ መመዝገቢያ</h3>
-    <div class="quick-tap" id="quickTapList"></div>
-    <label>የዕቃው ስም (ከስቶክ ይምረጡ ወይም ይጻፉ)</label>
-    <input type="text" id="saleItem" list="stockDatalist" placeholder="ለምሳሌ፡ ስኳር 5 ኪሎ" onchange="autoFillSalePrice()" />
-    <datalist id="stockDatalist"></datalist>
-    <div class="row">
-      <div style="flex:1;">
-        <label>ብዛት (Qty)</label>
-        <input type="number" id="saleQty" value="1" min="0.1" step="any" oninput="calcSaleTotal()" />
+<div class="container">
+  <div class="card" style="padding:10px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <input type="date" id="dateFilter" onchange="renderAll()" style="padding:6px; font-size:13px;">
+      <span id="licBadge" style="font-size:11px; font-weight:700; color:#15803d; white-space:nowrap;">ACTIVE</span>
+    </div>
+  </div>
+
+  <!-- PAGE 1: SALES & CREDIT -->
+  <div id="page-sales" class="page active">
+    <div class="card">
+      <div class="grid-2">
+        <div class="stat-box"><div class="stat-label">በእጅ ያለ ጥሬ ገንዘብ</div><div class="stat-val" id="statCash">0.00</div></div>
+        <div class="stat-box"><div class="stat-label">የዕለቱ ጠቅላላ ሽያጭ</div><div class="stat-val" id="statSales">0.00</div></div>
+        <div class="stat-box"><div class="stat-label">በባንክ / ቴሌብር</div><div class="stat-val" id="statBank">0.00</div></div>
+        <div class="stat-box"><div class="stat-label">በዱቤ / ወጪ</div><div class="stat-val" id="statCredExp">0 / 0</div></div>
       </div>
-      <div style="flex:1.5;">
-        <label>የአንዱ መሸጫ ዋጋ (በእጅ ወይም በድምፅ)</label>
-        <div class="row">
-          <input type="number" id="saleUnitPrice" placeholder="0.00" step="any" oninput="calcSaleTotal()" />
-          <button type="button" class="btn-voice" onclick="voiceInputPrice()" title="በድምፅ ዋጋ ያስገቡ">🎤</button>
+    </div>
+
+    <div class="card">
+      <h3>💰 የዕለት ሽያጭ መመዝገቢያ (Sales)</h3>
+      <div class="quick-taps" id="quickTapList"></div>
+      <label>የዕቃው ስም (Item Name)</label>
+      <input type="text" id="saleItem" list="stockDatalist" placeholder="ዕቃ ይምረጡ ወይም ይጻፉ" onchange="autoFillSalePrice()">
+      <datalist id="stockDatalist"></datalist>
+
+      <div class="grid-2">
+        <div>
+          <label>ብዛት (Qty)</label>
+          <input type="number" id="saleQty" value="1" min="0.1" step="any">
+        </div>
+        <div>
+          <label>የመሸጫ ዋጋ (በእጅ ወይም በድምፅ)</label>
+          <div class="row-voice">
+            <input type="number" id="salePrice" placeholder="0.00" step="any">
+            <button type="button" class="btn btn-voice" onclick="voiceInput('salePrice')" title="በድምፅ ዋጋ አስገባ">🎤</button>
+          </div>
         </div>
       </div>
-    </div>
-    <label>ጠቅላላ የሽያጭ ዋጋ (ብር)</label>
-    <input type="number" id="saleTotal" placeholder="0.00" step="any" />
-    <label>የክፍያ ሁኔታ</label>
-    <select id="salePayType">
-      <option value="cash">ጥሬ ገንዘብ (Cash)</option>
-      <option value="bank">በባንክ / ቴሌብር (Bank/Telebirr)</option>
-      <option value="credit">በዱቤ (Credit)</option>
-    </select>
-    <label>የደረሰኝ / ባርኮድ ካሜራ (ከማረጋገጫ ጋር)</label>
-    <input type="file" accept="image/*" capture="environment" onchange="handleCameraScan(this, 'sale')" />
-    <div class="ocr-preview" id="saleOcrBox">
-      <div style="font-size:12px; font-weight:bold; color:#854d0e;">📷 ፎቶ/ባርኮድ ተነቧል — እባክዎ ያረጋግጡ፡</div>
-      <button type="button" class="btn btn-primary" style="padding:8px; margin-top:6px;" onclick="confirmScan('sale')">✅ አረጋግጥ (Confirm)</button>
-    </div>
-    <button class="btn btn-primary" onclick="addSale()">✅ ሽያጩን መዝግብ</button>
-  </div>
 
-  <div class="card">
-    <h3>🤝 የዱቤ ደንበኛ እና አመላለስ</h3>
-    <label>የደንበኛ ሙሉ ስም እና ስልክ</label>
-    <input type="text" id="creditCust" placeholder="ስም እና ስልክ ቁጥር" />
-    <label>የተከፈለ / የተመለሰ ዱቤ መጠን (ብር)</label>
-    <input type="number" id="creditRepayAmt" placeholder="0.00" />
-    <button class="btn btn-secondary" onclick="repayCredit()">💰 የዱቤ አመላለስ መዝግብ</button>
-  </div>
-
-  <div class="card">
-    <h3>📋 የዕለቱ የሽያጭ ዝርዝር</h3>
-    <div id="salesList"></div>
-  </div>
-</div>
-
-<!-- TAB 2: BANK & EXPENSES -->
-<div class="section" id="tab-bank">
-  <div class="card">
-    <h3>🏦 ባንክ እና ቴሌብር ገቢ (SMS / በእጅ / ካሜራ)</h3>
-    <label>1. የባንክ SMS መልዕክት ይለጥፉ (Paste SMS)</label>
-    <textarea id="bankSmsText" rows="2" placeholder="የCBE፣ ቴሌብር፣ አዋሽ ወይም ዳሽን SMS እዚህ ይለጥፉ..." oninput="parseBankSms()"></textarea>
-    <label>2. ባንክ ይምረጡ</label>
-    <select id="bankName">
-      <option value="CBE">የኢትዮጵያ ንግድ ባንክ (CBE)</option>
-      <option value="Telebirr">ቴሌብር (Telebirr)</option>
-      <option value="Awash">አዋሽ ባንክ (Awash)</option>
-      <option value="Dashen">ዳሽን ባንክ (Dashen)</option>
-      <option value="Abyssinia">አቢሲኒያ ባንክ (BOA)</option>
-    </select>
-    <label>3. የገንዘብ መጠን (በእጅ መጻፍ ይቻላል)</label>
-    <input type="number" id="bankAmount" placeholder="0.00" />
-    <label>ማጣቀሻ ቁጥር / የላኪ ስም (አማራጭ)</label>
-    <input type="text" id="bankRef" placeholder="FT24... ወይም ስም" />
-    <button class="btn btn-primary" onclick="addBankTx()">✅ የባንክ ገቢ መዝግብ</button>
-  </div>
-
-  <div class="card">
-    <h3>💸 የዕለት ወጪ መመዝገቢያ (Expenses)</h3>
-    <label>የወጪው ምክንያት</label>
-    <input type="text" id="expDesc" placeholder="ለምሳሌ፡ ትራንስፖርት፣ ኪራይ፣ ምሳ" />
-    <label>የወጪው መጠን (ብር)</label>
-    <input type="number" id="expAmount" placeholder="0.00" />
-    <button class="btn btn-primary" style="background:#b91c1c;" onclick="addExpense()">➖ ወጪውን መዝግብ</button>
-  </div>
-</div>
-
-<!-- TAB 3: STOCK & PURCHASE -->
-<div class="section" id="tab-stock">
-  <div class="card">
-    <h3>📦 አዲስ ዕቃ መግዣ (Purchase — Cost Price ብቻ ግዴታ)</h3>
-    <label>የዕቃው ስም *</label>
-    <input type="text" id="purName" placeholder="የዕቃው ስም" />
-    <div class="row">
-      <div style="flex:1;">
-        <label>የገባ ብዛት (Qty) *</label>
-        <input type="number" id="purQty" placeholder="0" step="any" />
-      </div>
-      <div style="flex:1;">
-        <label>የአንዱ መግዣ ዋጋ (Cost Price) *</label>
-        <input type="number" id="purCost" placeholder="0.00" step="any" />
-      </div>
-    </div>
-    <label>የመሸጫ ዋጋ (አማራጭ / Optional — ባዶ መተው ይቻላል)</label>
-    <input type="number" id="purSellOpt" placeholder="አማራጭ (ባዶ መተው ይቻላል)" step="any" />
-    <button class="btn btn-primary" onclick="addPurchase()">➕ ወደ ስቶክ አስገባ</button>
-  </div>
-
-  <div class="card">
-    <h3>📂 ከExcel / CSV ፋይል መጫን (Source Tracking)</h3>
-    <input type="file" accept=".csv,.txt" onchange="importStockCsv(this)" />
-    <p style="font-size:11px; color:#64748b; margin-top:4px;">ቅርጸት: የዕቃው ስም, ብዛት, መግዣ ዋጋ (ምንጩ በራሱ ይመዘገባል)</p>
-  </div>
-
-  <div class="card">
-    <h3>📊 የስቶክ ቀሪ ዝርዝር (Stock Balance)</h3>
-    <div id="stockList"></div>
-  </div>
-</div>
-
-<!-- TAB 4: TAX & REPORT -->
-<div class="section" id="tab-tax">
-  <div class="card">
-    <h3>🧾 ታክስ (VAT 15% / TOT) እና Z-Report</h3>
-    <p style="font-size:13px;">ጠቅላላ ሽያጭ: <strong id="repTotalSales">0.00</strong> ብር</p>
-    <p style="font-size:13px;">VAT (15%): <strong id="repVat">0.00</strong> ብር</p>
-    <p style="font-size:13px;">TOT (2%): <strong id="repTot">0.00</strong> ብር</p>
-    <p style="font-size:13px;">የተጣራ ትርፍ (Net Profit): <strong id="repProfit" style="color:#15803d;">0.00</strong> ብር</p>
-    <button class="btn btn-primary" onclick="window.print()">🖨️ Z-Report / ደረሰኝ አትም (Print)</button>
-    <button class="btn btn-secondary" onclick="exportExcelCsv()">📥 ሙሉ ሪፖርት በExcel (CSV) አውርድ</button>
-  </div>
-</div>
-
-<!-- TAB 5: OWNER -->
-<div class="section" id="tab-owner">
-  <div class="card" id="ownerLockBox">
-    <h3>🔐 የባለቤት መቆጣጠሪያ (Owner PIN)</h3>
-    <label>የባለቤት ሚስጥር ቁጥር ያስገቡ (Default: 0000)</label>
-    <input type="password" id="ownerPinEntry" maxlength="4" placeholder="****" />
-    <button class="btn btn-primary" onclick="unlockOwner()">🔓 ክፈት</button>
-  </div>
-
-  <div id="ownerContent" style="display:none;">
-    <div class="card">
-      <h3>🛡️ እንደ Telegram PIN መቆለፊያ እና ቅንብሮች</h3>
-      <label>አፑ ሲከፈት PIN ይጠይቅ? (App Passcode Lock)</label>
-      <select id="appLockToggle" onchange="saveSecuritySettings()">
-        <option value="off">አይጠይቅ (Non-PIN — ቀጥታ ይክፈት)</option>
-        <option value="on">አዎ ይጠይቅ (PIN Lock ON)</option>
+      <label>የክፍያ ሁኔታ</label>
+      <select id="saleType">
+        <option value="CASH">💵 ጥሬ ገንዘብ (Cash)</option>
+        <option value="BANK">🏦 ባንክ / ቴሌብር</option>
+        <option value="CREDIT">📝 ዱቤ (Credit)</option>
       </select>
-      <label>አዲስ የባለቤት / የመግቢያ PIN ይቀይሩ</label>
-      <input type="number" id="newOwnerPin" placeholder="አዲስ ባለ 4-አሃዝ ቁጥር" />
-      <button class="btn btn-secondary" onclick="changeOwnerPin()">💾 ሚስጥር ቁጥር አስቀምጥ</button>
+      <input type="text" id="creditCust" placeholder="የዱቤ ደንበኛ ስም (ዱቤ ከሆነ)" style="margin-top:6px;">
+      <button type="button" class="btn btn-primary" onclick="addSale()">✅ ሽያጭ መዝግብ (Save Sale)</button>
     </div>
 
     <div class="card">
-      <h3>📲 ወደ Telegram ቀጥታ ሪፖርት መላኪያ</h3>
-      <button class="btn btn-primary" style="background:#0284c7;" onclick="shareTelegramReport()">📤 የዕለቱን ሪፖርት ወደ Telegram ላክ</button>
+      <h3>📋 የዕለቱ ሽያጭ ዝርዝር</h3>
+      <div id="salesTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: BANK & EXPENSE -->
+  <div id="page-bank" class="page">
+    <div class="card">
+      <h3>🏦 ባንክ እና ቴሌብር ገቢ (SMS / Manual)</h3>
+      <label>የባንክ SMS እዚህ Paste ያድርጉ (አማራጭ)</label>
+      <textarea id="smsPaste" rows="2" placeholder="የCBE ወይም Telebirr መልዕክት Paste ያድርጉ..." oninput="parseBankSms()"></textarea>
+      <div class="grid-2">
+        <div>
+          <label>ባንክ / ቴሌብር</label>
+          <select id="bankName">
+            <option>CBE (ንግድ ባንክ)</option>
+            <option>Telebirr (ቴሌብር)</option>
+            <option>Awash Bank</option>
+            <option>Dashen Bank</option>
+            <option>Bank of Abyssinia</option>
+          </select>
+        </div>
+        <div>
+          <label>የገባ ብር መጠን</label>
+          <input type="number" id="bankAmt" placeholder="0.00">
+        </div>
+      </div>
+      <label>የደረሰኝ ቁጥር / ማስታወሻ</label>
+      <input type="text" id="bankRef" placeholder="Ref / Transaction ID">
+      <button type="button" class="btn btn-primary" onclick="addBank()">🏦 የባንክ ገቢ መዝግብ</button>
     </div>
 
     <div class="card">
-      <h3>🕵️ የኦዲት መዝገብ (Audit & Source Log)</h3>
-      <div id="auditLogList" style="max-height:200px; overflow-y:auto;"></div>
+      <h3>💸 የዕለት ወጪ መመዝገቢያ (Expenses)</h3>
+      <label>የወጪው ምክንያት</label>
+      <input type="text" id="expDesc" placeholder="ለምሳሌ፡ ትራንስፖርት፣ ኪራይ፣ ምሳ...">
+      <label>የወጪ መጠን (ብር)</label>
+      <input type="number" id="expAmt" placeholder="0.00">
+      <button type="button" class="btn btn-primary" style="background:#dc2626;" onclick="addExpense()">💸 ወጪ መዝግብ</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3: STOCK & PURCHASE -->
+  <div id="page-stock" class="page">
+    <div class="card">
+      <h3>📦 አዲስ ዕቃ መግዣ / ወደ ስቶክ ማስገቢያ (Purchase)</h3>
+      <label>የዕቃው ስም (ወይም ባርኮድ)</label>
+      <div class="row-voice">
+        <input type="text" id="purItem" placeholder="የዕቃ ስም ያስገቡ">
+        <button type="button" class="btn btn-outline" onclick="simulateScan()">📷 Scan</button>
+      </div>
+      <div id="scanConfirmBox" style="display:none; background:#fef9c3; padding:10px; border-radius:8px; margin-top:8px; border:1px solid #eab308;">
+        <div id="scanPreviewText" style="font-size:13px; font-weight:700;"></div>
+        <button type="button" class="btn btn-primary" style="padding:8px; margin-top:6px;" onclick="confirmScan()">✅ አረጋግጥ (Confirm)</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>የተገዛ ብዛት (Qty)</label>
+          <input type="number" id="purQty" placeholder="0">
+        </div>
+        <div>
+          <label>የተገዛበት ዋጋ (Cost Price - ግዴታ)</label>
+          <input type="number" id="purCost" placeholder="0.00">
+        </div>
+      </div>
+      <label>የመሸጫ ዋጋ (አማራጭ — ባዶ መተው ይቻላል)</label>
+      <input type="number" id="purSell" placeholder="አማራጭ (Optional)">
+      <button type="button" class="btn btn-primary" onclick="addPurchase()">📦 ወደ ስቶክ አስገባ (Save Purchase)</button>
+    </div>
+
+    <div class="card">
+      <h3>📂 ከፋይል / Excel መጫን (Import & Source Tracking)</h3>
+      <input type="file" id="csvFile" accept=".csv,.txt" onchange="importCsvFile(event)">
+      <div style="font-size:11px; color:#64748b; margin-top:4px;">CSV ቅርጸት: የዕቃ_ስም, ብዛት, መግዣ_ዋጋ, መሸጫ_ዋጋ</div>
+    </div>
+
+    <div class="card">
+      <h3>📊 የስቶክ ቀሪ ዝርዝር (Stock Balance)</h3>
+      <div id="stockTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: TAX & REPORT -->
+  <div id="page-report" class="page">
+    <div class="card">
+      <h3>🧾 የታክስ ስሌት (VAT 15% / TOT) እና Z-Report</h3>
+      <label>የታክስ ዓይነት ይምረጡ</label>
+      <select id="taxRate" onchange="renderAll()">
+        <option value="0">ያለ ታክስ (0%)</option>
+        <option value="0.15">VAT (15%)</option>
+        <option value="0.02">TOT (2%)</option>
+        <option value="0.10">TOT (10%)</option>
+      </select>
+      <div id="zReportBox" style="background:#f8fafc; padding:12px; border-radius:10px; margin-top:10px; font-size:14px; line-height:1.7;"></div>
+      <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Z-Report / ደረሰኝ አትም (Print)</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5: OWNER -->
+  <div id="page-owner" class="page">
+    <div id="ownerLockedCard" class="card">
+      <h3>🔐 የባለቤት መቆጣጠሪያ (Owner PIN: 0000)</h3>
+      <input type="password" id="ownerPinField" maxlength="4" placeholder="PIN ያስገቡ (0000)">
+      <button type="button" class="btn btn-primary" onclick="unlockOwner()">ግባ (Enter Owner)</button>
+    </div>
+
+    <div id="ownerPanel" style="display:none;">
+      <div class="card">
+        <h3>⚙️ የባለቤት ቅንብሮች እና Telegram PIN Lock</h3>
+        <label>የመተግበሪያ መቆለፊያ (App Start PIN Lock)</label>
+        <select id="appLockToggle" onchange="toggleAppPinLock()">
+          <option value="OFF">🔓 Non-PIN (ያለ ቁልፍ በቀጥታ ይክፈት)</option>
+          <option value="ON">🔒 PIN Lock (እንደ Telegram በPIN ይቆለፍ)</option>
+        </select>
+
+        <label>አዲስ የባለቤት PIN ቀይር (ባለ 4-አሃዝ)</label>
+        <div class="row-voice">
+          <input type="tel" id="newOwnerPin" maxlength="4" placeholder="ለምሳሌ: 1234">
+          <button type="button" class="btn btn-outline" onclick="changeOwnerPin()">ቀይር</button>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="background:#0284c7; margin-top:14px;" onclick="sendTelegramReport()">✈️ የዕለቱን ሪፖርት በTelegram ላክ</button>
+      </div>
+
+      <div class="card">
+        <h3>🛡️ የለውጥ ታሪክ (Audit Log & Source Tracking)</h3>
+        <div id="auditLogWrap" style="max-height:200px; overflow-y:auto; font-size:12px;"></div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="nav">
-  <button class="active" onclick="switchTab('sales', this)"><span class="ico">💰</span>ሽያጭና ዱቤ</button>
-  <button onclick="switchTab('bank', this)"><span class="ico">🏦</span>ባንክ & ወጪ</button>
-  <button onclick="switchTab('stock', this)"><span class="ico">📦</span>ስቶክ & ግዥ</button>
-  <button onclick="switchTab('tax', this)"><span class="ico">🧾</span>ታክስ & ሪፖርት</button>
-  <button onclick="switchTab('owner', this)"><span class="ico">🔐</span>ባለቤት</button>
+<div class="bottom-nav">
+  <button type="button" class="nav-item active" onclick="switchTab('sales', this)"><span class="nav-icon">💰</span>ሽያጭና ዱቤ</button>
+  <button type="button" class="nav-item" onclick="switchTab('bank', this)"><span class="nav-icon">🏦</span>ባንክ & ወጪ</button>
+  <button type="button" class="nav-item" onclick="switchTab('stock', this)"><span class="nav-icon">📦</span>ስቶክ & ግዥ</button>
+  <button type="button" class="nav-item" onclick="switchTab('report', this)"><span class="nav-icon">🧾</span>ታክስ & ሪፖርት</button>
+  <button type="button" class="nav-item" onclick="switchTab('owner', this)"><span class="nav-icon">🔐</span>ባለቤት</button>
 </div>
 
 <script>
-  const DB_KEY = 'keruh_pro7_v52_data';
-  let state = JSON.parse(localStorage.getItem(DB_KEY)) || {
-    deviceId: null,
+  var DB_KEY = 'keruh_pro7_v53_db';
+  var db = JSON.parse(localStorage.getItem(DB_KEY) || 'null') || {
+    devId: '',
     activated: false,
-    expiry: null,
     plan: '',
+    expTime: 0,
     ownerPin: '0000',
-    appLock: 'off',
+    appPinLock: 'OFF',
     sales: [],
     banks: [],
     expenses: [],
-    stock: [],
+    stock: {},
     audits: []
   };
 
-  if (!state.deviceId) {
-    const rnd = Math.floor(1000 + Math.random() * 9000);
-    state.deviceId = 'KR-' + rnd;
-    saveState();
-  }
-
-  function saveState() {
-    localStorage.setItem(DB_KEY, JSON.stringify(state));
+  function saveDB() {
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
   }
 
   function logAudit(msg) {
-    const now = new Date().toLocaleString();
-    state.audits.unshift({ time: now, msg });
-    saveState();
+    db.audits.unshift(new Date().toLocaleString() + ' — ' + msg);
+    if (db.audits.length > 100) db.audits.pop();
+    saveDB();
   }
 
-  function speakAmharic(text) {
+  function speakFeedback(text) {
     try {
       if ('speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(text);
+        var u = new SpeechSynthesisUtterance(text);
         u.rate = 1.05;
         window.speechSynthesis.speak(u);
       }
     } catch (e) {}
   }
 
-  function initSecurity() {
-    document.getElementById('displayDevId').innerText = state.deviceId;
-    if (state.activated) {
-      if (state.expiry && Date.now() > state.expiry) {
-        state.activated = false;
-        saveState();
-      } else {
-        document.getElementById('activationScreen').style.display = 'none';
-        if (state.appLock === 'on') {
-          document.getElementById('appPinScreen').style.display = 'flex';
-        }
-      }
-    }
+  function computeKeRuhKey(rawId, plan) {
+    var digits = String(rawId || '').replace(/[^0-9]/g, '');
+    if (!digits) return '';
+    var num = parseInt(digits, 10);
+    var mult = 73, add = 19417;
+    if (plan === 'YEAR') { mult = 67; add = 15823; }
+    if (plan === 'MONTH') { mult = 59; add = 11311; }
+    return String(((num * mult) + add) % 900000 + 100000);
   }
 
-  function verifyActivation() {
-    const num = parseInt(state.deviceId.replace(/[^0-9]/g, ''), 10);
-    const input = document.getElementById('actKeyInput').value.trim();
-    const lt = String(((num * 137 + 91823) % 900000) + 100000);
-    const yr = String(((num * 173 + 45619) % 900000) + 100000);
-    const mo = String(((num * 197 + 28341) % 900000) + 100000);
+  function initApp() {
+    document.getElementById('dateFilter').value = new Date().toISOString().split('T')[0];
+    if (!db.devId) {
+      db.devId = 'KR-' + (Math.floor(1000 + Math.random() * 9000));
+      saveDB();
+    }
+    document.getElementById('displayDevId').innerText = db.devId;
 
-    if (input === lt) {
-      state.activated = true; state.plan = 'LIFETIME'; state.expiry = null;
-    } else if (input === yr) {
-      state.activated = true; state.plan = '1 YEAR'; state.expiry = Date.now() + 365 * 86400000;
-    } else if (input === mo) {
-      state.activated = true; state.plan = '30 DAYS'; state.expiry = Date.now() + 30 * 86400000;
-    } else {
-      document.getElementById('actError').style.display = 'block';
+    var now = Date.now();
+    if (!db.activated || (db.expTime > 0 && now > db.expTime)) {
+      db.activated = false;
+      saveDB();
+      document.getElementById('activationScreen').style.display = 'flex';
       return;
     }
-    logAudit('አፑ በመክፈቻ ቁልፍ ተከፍቷል (' + state.plan + ')');
-    saveState();
+
+    if (db.appPinLock === 'ON') {
+      document.getElementById('pinScreen').style.display = 'flex';
+    }
+    document.getElementById('appLockToggle').value = db.appPinLock;
+    renderAll();
+  }
+
+  function activateApp() {
+    var inp = document.getElementById('actKeyInput').value.trim();
+    var kLife = computeKeRuhKey(db.devId, 'LIFE');
+    var kYear = computeKeRuhKey(db.devId, 'YEAR');
+    var kMonth = computeKeRuhKey(db.devId, 'MONTH');
+
+    if (inp === kLife) {
+      db.activated = true; db.plan = 'LIFETIME'; db.expTime = 0;
+    } else if (inp === kYear) {
+      db.activated = true; db.plan = 'YEARLY'; db.expTime = Date.now() + (365 * 86400000);
+    } else if (inp === kMonth) {
+      db.activated = true; db.plan = 'MONTHLY'; db.expTime = Date.now() + (30 * 86400000);
+    } else {
+      document.getElementById('actMsg').innerText = '❌ የተሳሳተ የመክፈቻ ቁልፍ ነው! ትክክለኛውን ቁልፍ ያስገቡ።';
+      return;
+    }
+    logAudit('አፑ በ ' + db.plan + ' ፈቃድ ተከፍቷል');
+    saveDB();
     document.getElementById('activationScreen').style.display = 'none';
-    speakAmharic('KeRuh Pro 7 activated');
+    speakFeedback('KeRuh Pro 7 Activated');
+    renderAll();
   }
 
   function unlockAppPin() {
-    const val = document.getElementById('appPinInput').value;
-    if (val === state.ownerPin) {
-      document.getElementById('appPinScreen').style.display = 'none';
+    var p = document.getElementById('appPinInput').value.trim();
+    if (p === db.ownerPin) {
+      document.getElementById('pinScreen').style.display = 'none';
     } else {
-      alert('የተሳሳተ PIN ቁጥር!');
+      alert('የተሳሳተ PIN ነው!');
     }
   }
 
-  function switchTab(tabId, btn) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.getElementById('tab-' + tabId).classList.add('active');
-    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  function switchTab(tab, btn) {
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+    var navs = document.querySelectorAll('.nav-item');
+    for (var j = 0; j < navs.length; j++) navs[j].classList.remove('active');
+    document.getElementById('page-' + tab).classList.add('active');
     btn.classList.add('active');
     renderAll();
   }
 
-  function autoFillSalePrice() {
-    const name = document.getElementById('saleItem').value.trim();
-    const found = state.stock.find(s => s.name.toLowerCase() === name.toLowerCase());
-    if (found && found.sellPrice > 0) {
-      document.getElementById('saleUnitPrice').value = found.sellPrice;
-      calcSaleTotal();
-    }
-  }
-
-  function calcSaleTotal() {
-    const q = parseFloat(document.getElementById('saleQty').value) || 0;
-    const u = parseFloat(document.getElementById('saleUnitPrice').value) || 0;
-    if (u > 0) document.getElementById('saleTotal').value = (q * u).toFixed(2);
-  }
-
-  function voiceInputPrice() {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      const manual = prompt('የድምፅ ማይክሮፎን በዚህ ብራውዘር አልተደገፈም፤ ዋጋውን እዚህ ይጻፉ:');
-      if (manual) { document.getElementById('saleUnitPrice').value = parseFloat(manual) || 0; calcSaleTotal(); }
+  function voiceInput(targetId) {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      var manual = prompt('የድምፅ ማይክሮፎን በዚህ ብራውዘር አልተደገፈም፤ ዋጋውን እዚህ ይጻፉ:');
+      if (manual) document.getElementById(targetId).value = manual.replace(/[^0-9.]/g, '');
       return;
     }
-    const rec = new SpeechRec();
+    var rec = new SR();
     rec.lang = 'en-US';
-    rec.onresult = (e) => {
-      const spoken = e.results[0][0].transcript.replace(/[^0-9.]/g, '');
-      if (spoken) {
-        document.getElementById('saleUnitPrice').value = spoken;
-        calcSaleTotal();
-        speakAmharic(spoken);
-      }
+    rec.onresult = function(e) {
+      var spoken = e.results[0][0].transcript.replace(/[^0-9.]/g, '');
+      if (spoken) document.getElementById(targetId).value = spoken;
     };
     rec.start();
   }
 
-  let scanConfirmed = false;
-  function handleCameraScan(inp, type) {
-    if (inp.files && inp.files[0]) {
-      scanConfirmed = false;
-      document.getElementById(type + 'OcrBox').style.display = 'block';
+  function autoFillSalePrice() {
+    var item = document.getElementById('saleItem').value.trim();
+    if (db.stock[item] && db.stock[item].sellPrice > 0) {
+      document.getElementById('salePrice').value = db.stock[item].sellPrice;
     }
-  }
-  function confirmScan(type) {
-    scanConfirmed = true;
-    document.getElementById(type + 'OcrBox').innerHTML = '<span style="color:#15803d; font-weight:bold;">✅ ተረጋግጧል (Confirmed)</span>';
-  }
-
-  function addSale() {
-    const item = document.getElementById('saleItem').value.trim();
-    const qty = parseFloat(document.getElementById('saleQty').value) || 1;
-    const total = parseFloat(document.getElementById('saleTotal').value) || 0;
-    const payType = document.getElementById('salePayType').value;
-    const branch = document.getElementById('branchSelect').value;
-    const date = document.getElementById('dateFilter').value;
-
-    if (!item || total <= 0) { alert('እባክዎ የዕቃውን ስም እና ጠቅላላ ዋጋ ያስገቡ!'); return; }
-
-    let costUsed = 0;
-    const st = state.stock.find(s => s.name.toLowerCase() === item.toLowerCase());
-    if (st) {
-      st.qty = (parseFloat(st.qty) || 0) - qty;
-      costUsed = (parseFloat(st.cost) || 0) * qty;
-      if (st.qty < 0) {
-        alert('⚠️ ማስጠንቀቂያ፡ የ "' + item + '" ስቶክ አልቋል! ምዝገባው በኔጋቲቭ ቀሪ (' + st.qty + ') ቀጥሏል።');
-      }
-    } else {
-      state.stock.push({ name: item, qty: -qty, cost: 0, sellPrice: total / qty, source: 'Auto-Negative Sale' });
-      alert('⚠️ ማስጠንቀቂያ፡ "' + item + '" ስቶክ ላይ ስላልነበረ በኔጋቲቭ ቀሪ (-' + qty + ') ተመዝግቧል።');
-    }
-
-    state.sales.unshift({ id: Date.now(), item, qty, total, costUsed, payType, branch, date });
-    logAudit('ሽያጭ ተመዘገበ: ' + item + ' (' + total + ' ብር - ' + payType + ')');
-    saveState();
-    document.getElementById('saleItem').value = '';
-    document.getElementById('saleUnitPrice').value = '';
-    document.getElementById('saleTotal').value = '';
-    speakAmharic('Sale saved');
-    renderAll();
-  }
-
-  function repayCredit() {
-    const cust = document.getElementById('creditCust').value.trim();
-    const amt = parseFloat(document.getElementById('creditRepayAmt').value) || 0;
-    const branch = document.getElementById('branchSelect').value;
-    const date = document.getElementById('dateFilter').value;
-    if (!cust || amt <= 0) { alert('ስም እና የገንዘብ መጠን ያስገቡ!'); return; }
-    state.sales.unshift({ id: Date.now(), item: 'የዱቤ አመላለስ: ' + cust, qty: 1, total: amt, costUsed: 0, payType: 'credit_repay', branch, date });
-    logAudit('የዱቤ አመላለስ: ' + cust + ' (' + amt + ' ብር)');
-    saveState();
-    document.getElementById('creditCust').value = '';
-    document.getElementById('creditRepayAmt').value = '';
-    renderAll();
-  }
-
-  function parseBankSms() {
-    const txt = document.getElementById('bankSmsText').value;
-    const m = txt.match(/ETB\s*([0-9,.]+)|([0-9,.]+)\s*ETB|Birr\s*([0-9,.]+)/i);
-    if (m) {
-      const val = (m[1] || m[2] || m[3]).replace(/,/g, '');
-      document.getElementById('bankAmount').value = parseFloat(val) || '';
-    }
-  }
-
-  function addBankTx() {
-    const bank = document.getElementById('bankName').value;
-    const amt = parseFloat(document.getElementById('bankAmount').value) || 0;
-    const ref = document.getElementById('bankRef').value.trim();
-    const branch = document.getElementById('branchSelect').value;
-    const date = document.getElementById('dateFilter').value;
-    if (amt <= 0) { alert('የገንዘብ መጠን ያስገቡ!'); return; }
-    state.banks.unshift({ id: Date.now(), bank, amt, ref, branch, date });
-    logAudit('የባንክ ገቢ: ' + bank + ' ' + amt + ' ብር');
-    saveState();
-    document.getElementById('bankSmsText').value = '';
-    document.getElementById('bankAmount').value = '';
-    document.getElementById('bankRef').value = '';
-    speakAmharic('Bank deposit saved');
-    renderAll();
-  }
-
-  function addExpense() {
-    const desc = document.getElementById('expDesc').value.trim();
-    const amt = parseFloat(document.getElementById('expAmount').value) || 0;
-    const branch = document.getElementById('branchSelect').value;
-    const date = document.getElementById('dateFilter').value;
-    if (!desc || amt <= 0) { alert('የወጪ ምክንያትና መጠን ያስገቡ!'); return; }
-    state.expenses.unshift({ id: Date.now(), desc, amt, branch, date });
-    logAudit('ወጪ ተመዘገበ: ' + desc + ' (' + amt + ' ብር)');
-    saveState();
-    document.getElementById('expDesc').value = '';
-    document.getElementById('expAmount').value = '';
-    speakAmharic('Expense saved');
-    renderAll();
   }
 
   function addPurchase() {
-    const name = document.getElementById('purName').value.trim();
-    const qty = parseFloat(document.getElementById('purQty').value) || 0;
-    const cost = parseFloat(document.getElementById('purCost').value) || 0;
-    const sellOpt = parseFloat(document.getElementById('purSellOpt').value) || 0;
-    if (!name || qty <= 0 || cost <= 0) { alert('የዕቃ ስም፣ ብዛት እና መግዣ ዋጋ (Cost Price) ያስገቡ!'); return; }
+    var item = document.getElementById('purItem').value.trim();
+    var qty = parseFloat(document.getElementById('purQty').value) || 0;
+    var cost = parseFloat(document.getElementById('purCost').value) || 0;
+    var sell = parseFloat(document.getElementById('purSell').value) || 0;
 
-    const existing = state.stock.find(s => s.name.toLowerCase() === name.toLowerCase());
-    if (existing) {
-      existing.qty = (parseFloat(existing.qty) || 0) + qty;
-      existing.cost = cost;
-      if (sellOpt > 0) existing.sellPrice = sellOpt;
-      existing.source = 'Manual Purchase';
-    } else {
-      state.stock.push({ name, qty, cost, sellPrice: sellOpt, source: 'Manual Purchase' });
+    if (!item || qty <= 0 || cost <= 0) {
+      alert('እባክዎ የዕቃውን ስም፣ ብዛት እና የተገዛበትን ዋጋ (Cost Price) ያስገቡ!');
+      return;
     }
-    logAudit('ግዥ ገባ: ' + name + ' (' + qty + ' @ ' + cost + ' ብር)');
-    saveState();
-    document.getElementById('purName').value = '';
+    if (!db.stock[item]) {
+      db.stock[item] = { qty: 0, costPrice: cost, sellPrice: sell, source: 'Manual Purchase' };
+    }
+    db.stock[item].qty += qty;
+    db.stock[item].costPrice = cost;
+    if (sell > 0) db.stock[item].sellPrice = sell;
+    db.stock[item].source = 'Purchase (' + new Date().toLocaleDateString() + ')';
+
+    logAudit('ግዥ: ' + item + ' (' + qty + ') @ ' + cost + ' ብር');
+    saveDB();
+    document.getElementById('purItem').value = '';
     document.getElementById('purQty').value = '';
     document.getElementById('purCost').value = '';
-    document.getElementById('purSellOpt').value = '';
+    document.getElementById('purSell').value = '';
+    speakFeedback('Purchase saved');
     alert('✅ ዕቃው ወደ ስቶክ ገብቷል!');
     renderAll();
   }
 
-  function importStockCsv(inp) {
-    const file = inp.files[0];
+  function addSale() {
+    var branch = document.getElementById('branchSel').value;
+    var date = document.getElementById('dateFilter').value;
+    var item = document.getElementById('saleItem').value.trim();
+    var qty = parseFloat(document.getElementById('saleQty').value) || 0;
+    var price = parseFloat(document.getElementById('salePrice').value) || 0;
+    var type = document.getElementById('saleType').value;
+    var cust = document.getElementById('creditCust').value.trim();
+
+    if (!item || qty <= 0 || price <= 0) {
+      alert('እባክዎ የዕቃውን ስም፣ ብዛት እና የመሸጫ ዋጋ ያስገቡ!');
+      return;
+    }
+
+    if (!db.stock[item]) {
+      db.stock[item] = { qty: 0, costPrice: 0, sellPrice: price, source: 'Direct Sale' };
+    }
+    db.stock[item].qty -= qty;
+    if (db.stock[item].qty < 0) {
+      alert('⚠️ ማስጠንቀቂያ፡ የ "' + item + '" ስቶክ አልቋል! ምዝገባው በኔጋቲቭ ቀሪ (' + db.stock[item].qty + ') ቀጥሏል።');
+    }
+
+    var total = qty * price;
+    db.sales.unshift({ id: Date.now(), branch: branch, date: date, item: item, qty: qty, price: price, total: total, type: type, cust: cust });
+    logAudit('ሽያጭ [' + branch + ']: ' + item + ' x' + qty + ' = ' + total + ' ብር (' + type + ')');
+    saveDB();
+
+    document.getElementById('saleItem').value = '';
+    document.getElementById('saleQty').value = '1';
+    document.getElementById('salePrice').value = '';
+    document.getElementById('creditCust').value = '';
+    speakFeedback('Sale recorded');
+    renderAll();
+  }
+
+  function parseBankSms() {
+    var txt = document.getElementById('smsPaste').value;
+    var m = txt.match(/ETB\s*([0-9,]+\.?[0-9]*)/i) || txt.match(/([0-9,]+\.[0-9]{2})/);
+    if (m) {
+      document.getElementById('bankAmt').value = m[1].replace(/,/g, '');
+    }
+  }
+
+  function addBank() {
+    var branch = document.getElementById('branchSel').value;
+    var date = document.getElementById('dateFilter').value;
+    var bank = document.getElementById('bankName').value;
+    var amt = parseFloat(document.getElementById('bankAmt').value) || 0;
+    var ref = document.getElementById('bankRef').value.trim();
+    if (amt <= 0) { alert('የብር መጠን ያስገቡ!'); return; }
+    db.banks.unshift({ branch: branch, date: date, bank: bank, amt: amt, ref: ref });
+    logAudit('ባንክ ገቢ [' + branch + ']: ' + bank + ' ' + amt + ' ብር');
+    saveDB();
+    document.getElementById('smsPaste').value = '';
+    document.getElementById('bankAmt').value = '';
+    document.getElementById('bankRef').value = '';
+    speakFeedback('Bank deposit saved');
+    alert('✅ የባንክ ገቢ ተመዝግቧል!');
+    renderAll();
+  }
+
+  function addExpense() {
+    var branch = document.getElementById('branchSel').value;
+    var date = document.getElementById('dateFilter').value;
+    var desc = document.getElementById('expDesc').value.trim();
+    var amt = parseFloat(document.getElementById('expAmt').value) || 0;
+    if (!desc || amt <= 0) { alert('የወጪ ምክንያት እና ብር ያስገቡ!'); return; }
+    db.expenses.unshift({ branch: branch, date: date, desc: desc, amt: amt });
+    logAudit('ወጪ [' + branch + ']: ' + desc + ' -' + amt + ' ብር');
+    saveDB();
+    document.getElementById('expDesc').value = '';
+    document.getElementById('expAmt').value = '';
+    speakFeedback('Expense saved');
+    alert('✅ ወጪው ተመዝግቧል!');
+    renderAll();
+  }
+
+  function simulateScan() {
+    var code = 'ITEM-' + Math.floor(100 + Math.random() * 900);
+    document.getElementById('scanPreviewText').innerText = '📷 የተነበበ ኮድ: ' + code;
+    document.getElementById('scanConfirmBox').style.display = 'block';
+    document.getElementById('scanConfirmBox').dataset.code = code;
+  }
+
+  function confirmScan() {
+    document.getElementById('purItem').value = document.getElementById('scanConfirmBox').dataset.code;
+    document.getElementById('scanConfirmBox').style.display = 'none';
+  }
+
+  function importCsvFile(ev) {
+    var file = ev.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const lines = e.target.result.split(/\r?\n/);
-      let count = 0;
-      lines.forEach(line => {
-        const parts = line.split(',');
-        if (parts.length >= 2 && parts[0].trim()) {
-          const name = parts[0].trim();
-          const qty = parseFloat(parts[1]) || 0;
-          const cost = parseFloat(parts[2]) || 0;
-          const ex = state.stock.find(s => s.name.toLowerCase() === name.toLowerCase());
-          if (ex) { ex.qty += qty; if (cost > 0) ex.cost = cost; ex.source = 'File: ' + file.name; }
-          else { state.stock.push({ name, qty, cost, sellPrice: 0, source: 'File: ' + file.name }); }
-          count++;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var lines = e.target.result.split(/?
+/);
+      var count = 0;
+      for (var i = 0; i < lines.length; i++) {
+        var cols = lines[i].split(',');
+        if (cols.length >= 3) {
+          var name = cols[0].trim();
+          var q = parseFloat(cols[1]) || 0;
+          var c = parseFloat(cols[2]) || 0;
+          var s = parseFloat(cols[3]) || 0;
+          if (name && q > 0) {
+            if (!db.stock[name]) db.stock[name] = { qty: 0, costPrice: c, sellPrice: s, source: '' };
+            db.stock[name].qty += q;
+            db.stock[name].costPrice = c;
+            if (s > 0) db.stock[name].sellPrice = s;
+            db.stock[name].source = 'File: ' + file.name;
+            count++;
+          }
         }
-      });
-      logAudit('ከፋይል ተጫነ (' + file.name + '): ' + count + ' ዕቃዎች');
-      saveState();
+      }
+      logAudit('Excel/CSV Import: ' + count + ' ዕቃዎች ከ ' + file.name);
+      saveDB();
       alert('✅ ' + count + ' ዕቃዎች ከ "' + file.name + '" ተጭነዋል!');
       renderAll();
     };
@@ -581,124 +561,109 @@
   }
 
   function unlockOwner() {
-    const pin = document.getElementById('ownerPinEntry').value;
-    if (pin === state.ownerPin) {
-      document.getElementById('ownerLockBox').style.display = 'none';
-      document.getElementById('ownerContent').style.display = 'block';
-      document.getElementById('appLockToggle').value = state.appLock;
+    var p = document.getElementById('ownerPinField').value.trim();
+    if (p === db.ownerPin) {
+      document.getElementById('ownerLockedCard').style.display = 'none';
+      document.getElementById('ownerPanel').style.display = 'block';
+      renderAll();
     } else {
-      alert('የተሳሳተ የባለቤት PIN!');
+      alert('❌ የተሳሳተ የባለቤት PIN ነው!');
     }
   }
 
-  function saveSecuritySettings() {
-    state.appLock = document.getElementById('appLockToggle').value;
-    saveState();
-    alert('✅ የመቆለፊያ ቅንብር ተቀምጧል!');
+  function toggleAppPinLock() {
+    db.appPinLock = document.getElementById('appLockToggle').value;
+    logAudit('App PIN Lock ወደ ' + db.appPinLock + ' ተቀይሯል');
+    saveDB();
   }
 
   function changeOwnerPin() {
-    const np = document.getElementById('newOwnerPin').value.trim();
-    if (np.length === 4) {
-      state.ownerPin = np;
-      saveState();
-      alert('✅ አዲስ ሚስጥር ቁጥር (' + np + ') ተቀምጧል!');
+    var np = document.getElementById('newOwnerPin').value.trim();
+    if (np.length === 4 && /^[0-9]+$/.test(np)) {
+      db.ownerPin = np;
+      logAudit('የባለቤት PIN ተቀይሯል');
+      saveDB();
+      alert('✅ አዲሱ PIN ተቀምጧል!');
     } else {
-      alert('እባክዎ ባለ 4-አሃዝ ቁጥር ያስገቡ!');
+      alert('ባለ 4-አሃዝ ቁጥር ብቻ ያስገቡ!');
     }
   }
 
-  function shareTelegramReport() {
-    const cash = document.getElementById('sumCash').innerText;
-    const sales = document.getElementById('sumSales').innerText;
-    const bank = document.getElementById('sumBank').innerText;
-    const exp = document.getElementById('sumExpense').innerText;
-    const msg = encodeURIComponent(`📊 KeRuh Pro 7 ሪፖርት\nጠቅላላ ሽያጭ: ${sales}\nበባንክ: ${bank}\nወጪ: ${exp}\nእጅ ላይ ያለ ጥሬ ገንዘብ: ${cash}`);
-    window.open('https://t.me/share/url?url=https://serve186.github.io/keruh-pro-7/&text=' + msg, '_blank');
-  }
-
-  function exportExcelCsv() {
-    let csv = 'Type,Item/Desc,Qty,Amount,PayType,Branch,Date\n';
-    state.sales.forEach(s => csv += `Sale,"${s.item}",${s.qty},${s.total},${s.payType},${s.branch},${s.date}\n`);
-    state.expenses.forEach(e => csv += `Expense,"${e.desc}",1,${e.amt},Cash,${e.branch},${e.date}\n`);
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'KeRuh_Pro_7_Report.csv';
-    a.click();
+  function sendTelegramReport() {
+    var branch = document.getElementById('branchSel').value;
+    var date = document.getElementById('dateFilter').value;
+    var msg = '📊 KeRuh Pro 7 ሪፖርት (' + branch + ' - ' + date + ')%0A' +
+              '💵 በእጅ ጥሬ ገንዘብ: ' + document.getElementById('statCash').innerText + ' ብር%0A' +
+              '💰 ጠቅላላ ሽያጭ: ' + document.getElementById('statSales').innerText + ' ብር%0A' +
+              '🏦 ባንክ/ቴሌብር: ' + document.getElementById('statBank').innerText + ' ብር';
+    window.open('https://t.me/share/url?url=KeRuhPro7&text=' + msg, '_blank');
   }
 
   function renderAll() {
-    const branch = document.getElementById('branchSelect').value;
-    const date = document.getElementById('dateFilter').value;
+    var branch = document.getElementById('branchSel').value;
+    var date = document.getElementById('dateFilter').value;
 
-    const fSales = state.sales.filter(s => s.branch === branch && (!date || s.date === date));
-    const fBanks = state.banks.filter(b => b.branch === branch && (!date || b.date === date));
-    const fExps = state.expenses.filter(e => e.branch === branch && (!date || e.date === date));
-
-    let totalSales = 0, cashSales = 0, bankFromSales = 0, creditSales = 0, creditRepaid = 0, totalCost = 0;
-    fSales.forEach(s => {
-      if (s.payType === 'credit_repay') {
-        creditRepaid += s.total;
-      } else {
+    var cashSales = 0, bankSales = 0, creditSales = 0, totalSales = 0;
+    var salesHtml = '<table><tr><th>ዕቃ</th><th>ብዛት</th><th>ጠቅላላ</th><th>ሁኔታ</th></tr>';
+    for (var i = 0; i < db.sales.length; i++) {
+      var s = db.sales[i];
+      if (s.branch === branch && s.date === date) {
         totalSales += s.total;
-        totalCost += (s.costUsed || 0);
-        if (s.payType === 'cash') cashSales += s.total;
-        if (s.payType === 'bank') bankFromSales += s.total;
-        if (s.payType === 'credit') creditSales += s.total;
+        if (s.type === 'CASH') cashSales += s.total;
+        else if (s.type === 'BANK') bankSales += s.total;
+        else creditSales += s.total;
+        salesHtml += '<tr><td>' + s.item + '</td><td>' + s.qty + '</td><td>' + s.total.toFixed(2) + '</td><td>' + s.type + '</td></tr>';
       }
-    });
+    }
+    salesHtml += '</table>';
+    document.getElementById('salesTableWrap').innerHTML = salesHtml;
 
-    const directBank = fBanks.reduce((a, b) => a + b.amt, 0);
-    const totalBank = bankFromSales + directBank;
-    const totalExp = fExps.reduce((a, b) => a + b.amt, 0);
-    const cashOnHand = (cashSales + creditRepaid) - totalExp;
+    var bankDirect = 0;
+    for (var b = 0; b < db.banks.length; b++) {
+      if (db.banks[b].branch === branch && db.banks[b].date === date) bankDirect += db.banks[b].amt;
+    }
+    var expTotal = 0;
+    for (var e = 0; e < db.expenses.length; e++) {
+      if (db.expenses[e].branch === branch && db.expenses[e].date === date) expTotal += db.expenses[e].amt;
+    }
 
-    document.getElementById('sumCash').innerText = cashOnHand.toFixed(2) + ' ብር';
-    document.getElementById('sumSales').innerText = totalSales.toFixed(2) + ' ብር';
-    document.getElementById('sumBank').innerText = totalBank.toFixed(2) + ' ብር';
-    document.getElementById('sumCredit').innerText = (creditSales - creditRepaid).toFixed(2) + ' ብር';
-    document.getElementById('sumExpense').innerText = totalExp.toFixed(2) + ' ብር';
+    var cashOnHand = cashSales - expTotal;
+    document.getElementById('statCash').innerText = cashOnHand.toFixed(2) + ' ብር';
+    document.getElementById('statSales').innerText = totalSales.toFixed(2) + ' ብር';
+    document.getElementById('statBank').innerText = (bankSales + bankDirect).toFixed(2) + ' ብር';
+    document.getElementById('statCredExp').innerText = creditSales.toFixed(0) + ' / ' + expTotal.toFixed(0);
 
-    document.getElementById('repTotalSales').innerText = totalSales.toFixed(2);
-    document.getElementById('repVat').innerText = (totalSales * 0.15).toFixed(2);
-    document.getElementById('repTot').innerText = (totalSales * 0.02).toFixed(2);
-    document.getElementById('repProfit').innerText = (totalSales - totalCost - totalExp).toFixed(2);
+    var stockKeys = Object.keys(db.stock);
+    var dl = '', qt = '', stHtml = '<table><tr><th>ዕቃ</th><th>ቀሪ</th><th>መግዣ</th><th>ምንጭ</th></tr>';
+    for (var k = 0; k < stockKeys.length; k++) {
+      var name = stockKeys[k];
+      var st = db.stock[name];
+      dl += '<option value="' + name + '">';
+      if (k < 6) qt += '<span class="qt-chip" onclick="document.getElementById('saleItem').value='' + name.replace(/'/g, "\'") + '';autoFillSalePrice();">⚡ ' + name + '</span>';
+      var qtyStyle = st.qty < 0 ? 'color:#dc2626;font-weight:800;' : 'color:#15803d;font-weight:700;';
+      stHtml += '<tr><td>' + name + '</td><td style="' + qtyStyle + '">' + st.qty + '</td><td>' + st.costPrice + '</td><td>' + (st.source || '-') + '</td></tr>';
+    }
+    stHtml += '</table>';
+    document.getElementById('stockDatalist').innerHTML = dl;
+    document.getElementById('quickTapList').innerHTML = qt;
+    document.getElementById('stockTableWrap').innerHTML = stHtml;
 
-    document.getElementById('salesList').innerHTML = fSales.map(s =>
-      `<div class="list-item"><span><strong>${s.item}</strong> (${s.qty})</span><span>${s.total.toFixed(2)} ብር</span></div>`
-    ).join('') || '<p style="font-size:12px; color:#94a3b8;">ምንም ሽያጭ አልተመዘገበም</p>';
+    var rate = parseFloat(document.getElementById('taxRate').value) || 0;
+    var taxAmt = totalSales * rate;
+    document.getElementById('zReportBox').innerHTML =
+      '<b>📅 ቀን:</b> ' + date + ' | <b>ቅርንጫፍ:</b> ' + branch + '<br>' +
+      '<b>💰 ጠቅላላ ሽያጭ:</b> ' + totalSales.toFixed(2) + ' ብር<br>' +
+      '<b>🧾 ታክስ (' + (rate * 100).toFixed(0) + '%):</b> ' + taxAmt.toFixed(2) + ' ብር<br>' +
+      '<b>💸 ጠቅላላ ወጪ:</b> ' + expTotal.toFixed(2) + ' ብር<br>' +
+      '<b>💵 በእጅ ያለ የተጣራ ጥሬ ገንዘብ:</b> ' + cashOnHand.toFixed(2) + ' ብር';
 
-    const dl = document.getElementById('stockDatalist');
-    const qt = document.getElementById('quickTapList');
-    dl.innerHTML = ''; qt.innerHTML = '';
-    state.stock.slice(0, 6).forEach(st => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'qt-chip';
-      btn.innerText = '⚡ ' + st.name;
-      btn.onclick = () => { document.getElementById('saleItem').value = st.name; autoFillSalePrice(); };
-      qt.appendChild(btn);
-    });
-
-    document.getElementById('stockList').innerHTML = state.stock.map(st => {
-      dl.innerHTML += `<option value="${st.name}">`;
-      const color = st.qty <= 0 ? '#dc2626' : '#15803d';
-      return `<div class="list-item"><div><strong>${st.name}</strong><br><small style="color:#64748b;">መግዣ: ${st.cost} ብር | ${st.source || ''}</small></div><strong style="color:${color};">${st.qty} ቀሪ</strong></div>`;
-    }).join('') || '<p style="font-size:12px; color:#94a3b8;">ስቶክ ባዶ ነው</p>';
-
-    document.getElementById('auditLogList').innerHTML = state.audits.map(a =>
-      `<div class="list-item"><span>${a.msg}</span><small style="color:#64748b;">${a.time}</small></div>`
-    ).join('');
+    document.getElementById('auditLogWrap').innerHTML = db.audits.map(function(a) { return '<div style="padding:4px 0;border-bottom:1px solid #eee;">' + a + '</div>'; }).join('');
   }
-
-  document.getElementById('dateFilter').value = new Date().toISOString().split('T')[0];
-  initSecurity();
-  renderAll();
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').catch(function(){});
   }
+  initApp();
 </script>
 </body>
 </html>

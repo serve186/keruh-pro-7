@@ -3,13 +3,7 @@
   "short_name": "KeRuh Pro 7",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b2e1e",
-  "theme_color": "#0f5132",
-  "icons": [
-    {
-      "src": "https://serve186.github.io/keruh-pro-7/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    }
-  ]
+  "background_color": "#14532d",
+  "theme_color": "#15803d",
+  "icons": []
 }
