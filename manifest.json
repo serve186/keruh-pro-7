@@ -3,7 +3,13 @@
   "short_name": "KeRuh Pro 7",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#14532d",
-  "theme_color": "#15803d",
-  "icons": []
+  "background_color": "#0d6e3f",
+  "theme_color": "#0d6e3f",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L8 14v18c0 15 10.2 28.8 24 32 13.8-3.2 24-17 24-32V14L32 4z' fill='%230d6e3f'/%3E%3Cpath d='M18 34h7l4-10 6 20 5-14h6' stroke='%23fff' stroke-width='5' fill='none'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
 }
