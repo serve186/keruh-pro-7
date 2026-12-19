@@ -3,7 +3,7 @@
   "short_name": "KeRuh Pro 7",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0C5E3A",
-  "theme_color": "#0C5E3A",
+  "background_color": "#0B663A",
+  "theme_color": "#0B663A",
   "icons": []
 }
