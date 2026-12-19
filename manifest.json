@@ -1,9 +1,9 @@
 {
-  "name": "KeRuh Pro 7",
+  "name": "KeRuh Pro 7 (v6.5)",
   "short_name": "KeRuh Pro 7",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f5132",
-  "theme_color": "#0f5132",
+  "background_color": "#0d5c36",
+  "theme_color": "#0d5c36",
   "icons": []
 }
