@@ -1,4 +1,4 @@
-const CACHE_NAME = 'keruh-pro-7-v6-3';
+const CACHE_NAME = 'keruh-pro-7-v6-4';
 const ASSETS = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', e => {
   self.skipWaiting();
