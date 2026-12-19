@@ -1,9 +1,9 @@
 {
-  "name": "KeRuh Pro 7",
+  "name": "KeRuh Pro 7 — ዘመናዊ የንግድና የባንክ ማስታረቂያ",
   "short_name": "KeRuh Pro 7",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0B663A",
-  "theme_color": "#0B663A",
+  "background_color": "#0C5E3A",
+  "theme_color": "#0C5E3A",
   "icons": []
 }
